@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>出題中 - 社労士過去問 一問一答</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+</head>
+<body>
+
+  <!-- クイズヘッダー -->
+  <header class="quiz-header">
+    <span class="quiz-subject-name" id="quiz-subject-name">読み込み中…</span>
+    <button type="button" class="btn-quit" id="btn-quit" aria-label="学習を中断してトップへ戻る">
+      中断
+    </button>
+  </header>
+
+  <!-- 進捗バー -->
+  <div class="progress-wrap" aria-label="進捗">
+    <div class="progress-info">
+      <span id="progress-text">0 / 0問</span>
+      <span id="progress-percent">0%</span>
+    </div>
+    <div class="progress-bar-bg" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+  </div>
+
+  <!-- メインコンテンツ -->
+  <main class="quiz-container">
+    <!-- エラーメッセージ -->
+    <div id="error-message" role="alert"></div>
+
+    <!-- 問題カード -->
+    <div class="quiz-card" id="quiz-card">
+
+      <!-- 問題メタ情報 -->
+      <div class="question-meta">
+        <span class="question-number" id="question-number">問1</span>
+        <span class="question-year" id="question-year"></span>
+        <span class="question-chapter-tag" id="question-chapter"></span>
+        <button type="button" class="btn-flag" id="btn-flag" aria-label="要復習フラグをON/OFFする" title="要復習">
+          <span class="material-symbols-outlined" aria-hidden="true" style="font-size:1.2rem">bookmark</span>
+        </button>
+      </div>
+
+      <!-- 問題文 -->
+      <p class="question-text" id="question-text"></p>
+
+      <!-- 回答フィードバック（正解/不正解） -->
+      <div class="answer-feedback" id="answer-feedback" role="status" aria-live="polite"></div>
+
+      <!-- ○×ボタン -->
+      <div class="answer-area" id="answer-area" role="group" aria-label="回答ボタン">
+        <button type="button" class="btn-answer btn-circle" id="btn-circle" aria-label="○ 正しい">
+          <span aria-hidden="true">○</span>
+          <span class="label">正しい</span>
+        </button>
+        <button type="button" class="btn-answer btn-cross" id="btn-cross" aria-label="× 誤り">
+          <span aria-hidden="true">×</span>
+          <span class="label">誤り</span>
+        </button>
+      </div>
+
+      <!-- 解説エリア（回答後に表示） -->
+      <div class="explanation-area" id="explanation-area" aria-live="polite">
+        <div class="correct-answer-label" id="correct-answer-label"></div>
+        <p class="explanation-text" id="explanation-text"></p>
+        <p class="law-reference" id="law-reference"></p>
+        <button type="button" class="btn-next" id="btn-next">次の問題へ →</button>
+      </div>
+
+    </div><!-- /.quiz-card -->
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // 進捗パーセント表示の更新（app.jsのshowQuestion()と連動）
+    const origShowQuestion = typeof showQuestion !== 'undefined' ? showQuestion : null;
+  </script>
+</body>
+</html>

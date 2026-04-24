@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>社労士過去問 一問一答</title>
+  <meta name="description" content="社会保険労務士試験の過去問学習アプリ。令和3〜7年の一問一答形式で学習できます。">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Material Symbols（アイコン） CDN -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="app-header">
+    <span class="header-icon material-symbols-outlined" aria-hidden="true">school</span>
+    <h1>社労士過去問 一問一答</h1>
+  </header>
+
+  <main class="container">
+    <!-- エラーメッセージ表示エリア -->
+    <div id="error-message" role="alert"></div>
+
+    <!-- 科目選択エリア -->
+    <section aria-labelledby="section-subject">
+      <h2 class="section-title" id="section-subject">
+        <span class="material-symbols-outlined" aria-hidden="true">menu_book</span>
+        科目を選択してください
+      </h2>
+      <div class="subject-grid" id="subject-grid" role="list" aria-label="科目一覧">
+        <!-- カードはJSで動的生成 -->
+      </div>
+    </section>
+
+    <!-- 出題設定パネル（科目選択後に表示） -->
+    <section class="settings-panel" id="settings-panel" aria-labelledby="section-settings" aria-live="polite">
+      <h2 class="section-title" id="section-settings">
+        <span class="material-symbols-outlined" aria-hidden="true">tune</span>
+        出題設定
+      </h2>
+
+      <!-- 年度フィルター -->
+      <div class="settings-group">
+        <label class="settings-label">
+          年度フィルター
+          <button type="button" class="toggle-all-btn" onclick="toggleAllYears(true)">全選択</button>
+          <button type="button" class="toggle-all-btn" onclick="toggleAllYears(false)">全解除</button>
+        </label>
+        <div class="checkbox-group" role="group" aria-label="年度選択">
+          <label class="checkbox-label"><input type="checkbox" name="year" value="3" checked><span>令和3年</span></label>
+          <label class="checkbox-label"><input type="checkbox" name="year" value="4" checked><span>令和4年</span></label>
+          <label class="checkbox-label"><input type="checkbox" name="year" value="5" checked><span>令和5年</span></label>
+          <label class="checkbox-label"><input type="checkbox" name="year" value="6" checked><span>令和6年</span></label>
+          <label class="checkbox-label"><input type="checkbox" name="year" value="7" checked><span>令和7年</span></label>
+        </div>
+      </div>
+
+      <!-- 章・単元フィルター -->
+      <div class="settings-group">
+        <label class="settings-label">
+          章・単元
+          <button type="button" class="toggle-all-btn" onclick="toggleAllChapters(true)">全選択</button>
+          <button type="button" class="toggle-all-btn" onclick="toggleAllChapters(false)">全解除</button>
+        </label>
+        <div class="chapter-checkboxes" id="chapter-checkboxes" role="group" aria-label="章選択">
+          <!-- 科目選択後にJSで動的生成 -->
+        </div>
+      </div>
+
+      <!-- 出題順 -->
+      <div class="settings-group">
+        <span class="settings-label">出題順</span>
+        <div class="radio-group" role="radiogroup" aria-label="出題順">
+          <label class="radio-label">
+            <input type="radio" name="order" value="range" checked>
+            <span>範囲順</span>
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="order" value="year">
+            <span>出題順（年度順）</span>
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="order" value="random">
+            <span>ランダム</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 出題モード -->
+      <div class="settings-group">
+        <span class="settings-label">出題モード</span>
+        <div class="radio-group" role="radiogroup" aria-label="出題モード">
+          <label class="radio-label">
+            <input type="radio" name="mode" value="normal" checked>
+            <span>通常出題（全問）</span>
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="mode" value="weak">
+            <span>弱点出題（不正解・未回答優先）</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 出題数 -->
+      <div class="settings-group">
+        <label class="settings-label" for="count-select">出題数</label>
+        <select id="count-select" class="select-input" aria-label="出題数を選択">
+          <option value="10">10問</option>
+          <option value="20" selected>20問</option>
+          <option value="50">50問</option>
+          <option value="all">全問</option>
+        </select>
+      </div>
+
+      <!-- スタートボタン -->
+      <button type="button" class="btn-start" id="btn-start" aria-label="学習を開始する">
+        学習スタート ▶
+      </button>
+    </section>
+  </main>
+
+  <!-- JS読み込み（順番重要） -->
+  <script src="js/storage.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

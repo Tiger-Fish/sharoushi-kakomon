@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>結果 - 社労士過去問 一問一答</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="app-header">
+    <span class="header-icon material-symbols-outlined" aria-hidden="true">school</span>
+    <h1>学習結果</h1>
+  </header>
+
+  <main class="container">
+    <!-- エラーメッセージ -->
+    <div id="error-message" role="alert"></div>
+
+    <!-- ヒーロー：正答率サマリー -->
+    <div class="result-hero" aria-label="学習結果サマリー">
+      <p class="result-subject-name" id="result-subject"></p>
+
+      <!-- 円グラフ風の正答率リング -->
+      <div class="result-ring-wrap" aria-hidden="true">
+        <svg viewBox="0 0 120 120" width="130" height="130">
+          <circle class="accuracy-ring-bg" cx="60" cy="60" r="54"/>
+          <circle class="accuracy-ring-circle" id="accuracy-ring-circle" cx="60" cy="60" r="54"/>
+        </svg>
+        <div class="result-accuracy-text" id="result-accuracy" aria-label="正答率"></div>
+      </div>
+
+      <p class="result-score">
+        <span id="result-correct">0</span> 問正解 ／ <span id="result-total">0</span> 問中
+      </p>
+    </div>
+
+    <!-- 章別正答率 -->
+    <section class="result-section" aria-labelledby="chapter-stats-title">
+      <h2 class="result-section-title" id="chapter-stats-title">
+        <span class="material-symbols-outlined" aria-hidden="true" style="vertical-align:middle;font-size:1.1rem">bar_chart</span>
+        章別の正答率
+      </h2>
+      <div id="chapter-stats-container">
+        <!-- JSで動的生成 -->
+      </div>
+    </section>
+
+    <!-- 間違えた問題一覧 -->
+    <section class="result-section" aria-labelledby="wrong-list-title">
+      <h2 class="result-section-title" id="wrong-list-title">
+        <span class="material-symbols-outlined" aria-hidden="true" style="vertical-align:middle;font-size:1.1rem">error_outline</span>
+        間違えた問題
+      </h2>
+      <div id="wrong-list">
+        <!-- JSで動的生成 -->
+      </div>
+    </section>
+
+    <!-- アクションボタン -->
+    <div class="result-buttons">
+      <button type="button" class="btn-result btn-retry-weak" id="btn-retry-weak">
+        <span class="material-symbols-outlined" aria-hidden="true" style="vertical-align:middle">replay</span>
+        弱点のみ再挑戦
+      </button>
+      <button type="button" class="btn-result btn-back-top" id="btn-back-top">
+        <span class="material-symbols-outlined" aria-hidden="true" style="vertical-align:middle">home</span>
+        トップへ戻る
+      </button>
+    </div>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
